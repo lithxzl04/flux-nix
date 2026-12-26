@@ -189,7 +189,6 @@ impl SimpleAsyncComponent for FluxApp {
                             // breadcrumbs can show as many segments as fit.
                             set_halign: gtk::Align::Fill,
                             set_hexpand: true,
-                            set_width_request: constants::LOCATION_ENTRY_WIDTH_REQUEST,
                             set_transition_type: gtk::StackTransitionType::Crossfade,
 
                             /// Interactive breadcrumb container for directory parent navigation.
@@ -198,7 +197,7 @@ impl SimpleAsyncComponent for FluxApp {
                                 // Natural width = the whole path, so the header bar can shift
                                 // the bar off-center to use the free room on either side.
                                 set_propagate_natural_width: true,
-                                set_min_content_width: constants::SCROLLED_WINDOW_MIN_WIDTH,
+                                set_min_content_width: constants::HEADER_TITLE_MIN_WIDTH,
                                 set_hscrollbar_policy: gtk::PolicyType::External,
                                 set_vscrollbar_policy: gtk::PolicyType::Never,
                                 set_halign: gtk::Align::Fill,
@@ -319,8 +318,8 @@ impl SimpleAsyncComponent for FluxApp {
                             add_child = &gtk::Entry {
                                 set_hexpand: false,
                                 set_halign: gtk::Align::Center,
-                                set_width_request: constants::LOCATION_ENTRY_WIDTH_REQUEST,
-                                set_max_width_chars: constants::BREADCRUMB_MAX_WIDTH_CHARS as i32,
+                                set_width_request: constants::HEADER_TITLE_MIN_WIDTH,
+                                set_max_width_chars: constants::HEADER_ENTRY_WIDTH_CHARS,
 
                                 connect_map => |entry| {
                                     let pos = entry.text_length() as i32;
@@ -355,7 +354,8 @@ impl SimpleAsyncComponent for FluxApp {
                                 /// Filtering and search input field.
                                 append = &gtk::SearchEntry {
                                     set_hexpand: false,
-                                    set_width_request: constants::SEARCH_ENTRY_WIDTH_REQUEST,
+                                    set_width_request: constants::HEADER_TITLE_MIN_WIDTH,
+                                    set_max_width_chars: constants::HEADER_ENTRY_WIDTH_CHARS,
                                     #[track = "model.search.just_opened"]
                                     set_text: &model.filter,
                                     add_controller = gtk::EventControllerKey {
@@ -435,7 +435,8 @@ impl SimpleAsyncComponent for FluxApp {
                                 append = &gtk::Entry {
                                     set_hexpand: false,
                                     set_halign: gtk::Align::Center,
-                                    set_width_request: constants::SEARCH_ENTRY_WIDTH_REQUEST,
+                                    set_width_request: constants::HEADER_TITLE_MIN_WIDTH,
+                                    set_max_width_chars: constants::HEADER_ENTRY_WIDTH_CHARS,
                                     set_placeholder_text: Some(&tr("Patterns: *.py, image/*, audio/*")),
                                     set_secondary_icon_name: Some("flux-edit-clear-symbolic"),
                                     set_secondary_icon_tooltip_text: Some(&tr("Clear filter")),

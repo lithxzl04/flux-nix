@@ -66,9 +66,11 @@ pub mod constants {
     pub const FILTER_BAR_CSS_CLASS: &str = "flux-filter-bar";
 
     // Layout Constraints
-    pub const SCROLLED_WINDOW_MIN_WIDTH: i32 = 480;
-    pub const LOCATION_ENTRY_WIDTH_REQUEST: i32 = 450;
-    pub const SEARCH_ENTRY_WIDTH_REQUEST: i32 = 450;
+    /// Smallest width of the header's title area. Kept low so the window fits a
+    /// tile on a small screen, the content grows into the room there is.
+    pub const HEADER_TITLE_MIN_WIDTH: i32 = 120;
+    /// Preferred width of the header's text entries, in characters.
+    pub const HEADER_ENTRY_WIDTH_CHARS: i32 = 50;
     pub const RECENT_STACK_CAPACITY: usize = 10;
     pub const SIDEBAR_SPACING: i32 = 18;
     /// How long a drag must stay over the sidebar before the pin zone appears.
