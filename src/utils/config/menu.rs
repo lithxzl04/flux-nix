@@ -36,7 +36,7 @@ pub fn ensure_config_file() -> PathBuf {
 "󰐕      Install Font" => "font/all", "builtin::install_fonts"
 "󰩹      Delete" => "all", "builtin::delete"
 "󰦬      Restore File" => "trash", "gio trash --restore %p"
-"󰆴      Shred File (Permanent)" => "all", "python3 $HOME/.local/share/flux/scripts/flux_shredder.py %p", "no_command_dialog"
+"󰆴      Shred File (Permanent)" => "all", "${FLUX_PYTHON:-python3} ${FLUX_SCRIPTS:-$HOME/.local/share/flux/scripts}/flux_shredder.py %p", "no_command_dialog"
 
 # --- Navigation & System ---
 "      Open Terminal" => "directory", "alacritty --working-directory=%p", "no_command_dialog"
@@ -55,16 +55,16 @@ pub fn ensure_config_file() -> PathBuf {
 "󰸉      Icons > Reset Extension Icon" => "file", "builtin::reset_extension_icon"
 
 # --- Archives & Compression ---
-"󰛖      Compress > To ZIP" => "all", "/usr/bin/python $HOME/.local/share/flux/scripts/flux_simple_compressor.py %p"
+"󰛖      Compress > To ZIP" => "all", "${FLUX_PYTHON:-python3} ${FLUX_SCRIPTS:-$HOME/.local/share/flux/scripts}/flux_simple_compressor.py %p"
 "󰛖      Compress > To 7Z" => "all", "7z a -m0=lzma2 -mx=9 archive.7z %f"
-"󰛖      Compress > To TAR.GZ" => "all", "/usr/bin/python $HOME/.local/share/flux/scripts/flux_simple_compressor.py %p"
+"󰛖      Compress > To TAR.GZ" => "all", "${FLUX_PYTHON:-python3} ${FLUX_SCRIPTS:-$HOME/.local/share/flux/scripts}/flux_simple_compressor.py %p"
 "󰛖      Extract Here!" => "application/zip, application/x-7z-compressed, application/x-rar, application/x-tar", "7z x %p -o%p_extracted"
 
 # --- Media Edit ---
-"󰽰      Media Edit > Join Videos" => "video/all", "python3 $HOME/.local/share/flux/scripts/join_videos.py %p"
-"󰽰      Media Edit > Cut Video" => "video/all", "python $HOME/.local/share/flux/scripts/video_cutter.py %p", "no_command_dialog"
-"󰽰      Media Edit > Mix Audio" => "audio/", "python3 $HOME/.local/share/flux/scripts/mix_audio.py %p"
-"󰽰      Media Edit > Merge Video + Audio" => "video/all+audio/all", "python3 $HOME/.local/share/flux/scripts/join_mp4_mp3.py %p"
+"󰽰      Media Edit > Join Videos" => "video/all", "${FLUX_PYTHON:-python3} ${FLUX_SCRIPTS:-$HOME/.local/share/flux/scripts}/join_videos.py %p"
+"󰽰      Media Edit > Cut Video" => "video/all", "${FLUX_PYTHON:-python3} ${FLUX_SCRIPTS:-$HOME/.local/share/flux/scripts}/video_cutter.py %p", "no_command_dialog"
+"󰽰      Media Edit > Mix Audio" => "audio/", "${FLUX_PYTHON:-python3} ${FLUX_SCRIPTS:-$HOME/.local/share/flux/scripts}/mix_audio.py %p"
+"󰽰      Media Edit > Merge Video + Audio" => "video/all+audio/all", "${FLUX_PYTHON:-python3} ${FLUX_SCRIPTS:-$HOME/.local/share/flux/scripts}/join_mp4_mp3.py %p"
 
 # --- Media Convert ---
 "󰽰      Media Convert > To MP4" => "video/all", "ffmpeg -i %p -codec copy %p.mp4"
@@ -83,7 +83,7 @@ pub fn ensure_config_file() -> PathBuf {
 "󰸉      Image Convert > To PNG" => "image/webp", "magick %p %p.png"
 "󰸉      Image Convert > To AVIF" => "image/all", "avifenc --jobs all -q 65 %p %p.avif"
 "󰸉      Image Convert > To JPG" => "image/all", "magick %p -quality 75 -strip %p-output.jpg"
-"󰏦      Convert to PDF" => "image/all, application/pdf, application/msword, application/vnd.openxmlformats-officedocument.wordprocessingml.document", "python3 $HOME/.local/share/flux/scripts/pdf_converter.py %p"
+"󰏦      Convert to PDF" => "image/all, application/pdf, application/msword, application/vnd.openxmlformats-officedocument.wordprocessingml.document", "${FLUX_PYTHON:-python3} ${FLUX_SCRIPTS:-$HOME/.local/share/flux/scripts}/pdf_converter.py %p"
 
 # --- Flux Backgrounds ---
 "󰸉      Flux Background > Window Background"       => "image/all", "builtin::set_bg_window", "Window background updated!"
@@ -96,7 +96,7 @@ pub fn ensure_config_file() -> PathBuf {
 "󰯦      Tools > Download Video (1080p)" => "directory", "cd %p && yt-dlp -f 'bv[height<=1080]+ba/b[height<=1080]' $(wl-paste)"
 "󰯦      Tools > Copy Path" => "all", "echo -n %p | wl-copy"
 "󰯦      Tools > Copy Name" => "all", "basename %p | tr -d '\n' | wl-copy"
-"󰯦      Tools > Advanced Archive Manager" => "all", "/usr/bin/python $HOME/.local/share/flux/scripts/flux_compressor.py %p", "no_command_dialog"
+"󰯦      Tools > Advanced Archive Manager" => "all", "${FLUX_PYTHON:-python3} ${FLUX_SCRIPTS:-$HOME/.local/share/flux/scripts}/flux_compressor.py %p", "no_command_dialog"
 "#;
 
         if let Ok(mut file) = fs::File::create(&config_path) {
