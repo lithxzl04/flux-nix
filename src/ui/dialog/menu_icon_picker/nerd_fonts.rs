@@ -40,6 +40,11 @@ fn resolve_nerd_fonts_file() -> Option<PathBuf> {
             if candidate.exists() {
                 return Some(candidate);
             }
+            // `<prefix>/share` next to the installed `<prefix>/bin`.
+            let installed = dir.join("../share/flux/nerd_fonts.json");
+            if installed.exists() {
+                return Some(installed);
+            }
         }
     }
 

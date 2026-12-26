@@ -20,7 +20,14 @@ pub fn init() {
         libc::setlocale(libc::LC_ALL, c"".as_ptr());
 
         let home = std::env::var("HOME").unwrap_or_else(|_| "/root".to_string());
-        let locale_path = format!("{}/.local/share/locale", home);
+        // `<prefix>/share/locale` next to the installed `<prefix>/bin`, so any
+        // install prefix works.
+        let locale_path = std::env::current_exe()
+            .ok()
+            .and_then(|exe| Some(exe.parent()?.parent()?.join("share/locale")))
+            .filter(|dir| dir.is_dir())
+            .and_then(|dir| dir.into_os_string().into_string().ok())
+            .unwrap_or_else(|| format!("{}/.local/share/locale", home));
         let c_locale_path = std::ffi::CString::new(locale_path).unwrap();
 
         // Bind the "flux" domain to the resolved locale directory
