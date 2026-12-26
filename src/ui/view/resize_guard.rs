@@ -172,8 +172,12 @@ fn evaluate(guard: &Rc<RefCell<Guard>>) {
     if room_again {
         g.hidden.pop();
     } else {
-        let min_w = window.measure(gtk::Orientation::Horizontal, -1).0;
-        let min_h = window.measure(gtk::Orientation::Vertical, w).0;
+        // The window itself reports a small fixed minimum, see `setup_resize_guard`.
+        let Some(content) = window.content() else {
+            return;
+        };
+        let min_w = content.measure(gtk::Orientation::Horizontal, -1).0;
+        let min_h = content.measure(gtk::Orientation::Vertical, w.max(min_w)).0;
         let by_width = (w <= min_w + SLACK)
             .then(|| widest_part(&g.hidden, &sidebar, &header, &status, &toolbar, &tabs))
             .flatten()
@@ -252,6 +256,15 @@ impl FluxApp {
         sender: &AsyncComponentSender<Self>,
     ) {
         crate::hit!("setup_resize_guard");
+        // An `adw::Window` with a breakpoint asks for its own minimum size instead
+        // of its content's. Tiling compositors such as dwl widen a tile to the
+        // minimum and keep it that wide after the guard has hidden a part. The
+        // breakpoint is never reached, only its presence matters.
+        root.add_breakpoint(adw::Breakpoint::new(adw::BreakpointCondition::new_length(
+            adw::BreakpointConditionLengthType::MaxWidth,
+            1.0,
+            adw::LengthUnit::Px,
+        )));
         let guard = Rc::new(RefCell::new(Guard {
             window: root.downgrade(),
             sidebar: widgets.sidebar_box.downgrade(),
