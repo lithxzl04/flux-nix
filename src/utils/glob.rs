@@ -58,7 +58,7 @@ pub fn compile_patterns(patterns: &[String]) -> Option<GlobSet> {
 }
 
 /// Returns a reference to the global MIME database, parsed once from
-/// `/usr/share/mime/globs2` (preferred) or `/usr/share/mime/globs`.
+/// `mime/globs2` (preferred) or `mime/globs` in the system data directories.
 ///
 /// Keys are lowercase MIME types (`"application/zip"`), values are the
 /// glob patterns registered for that type (`["*.zip", "*.zipx"]`).
@@ -71,7 +71,7 @@ fn mime_db() -> &'static std::collections::HashMap<String, Vec<String>> {
         let mut map: std::collections::HashMap<String, Vec<String>> =
             std::collections::HashMap::new();
 
-        for path in &["/usr/share/mime/globs2", "/usr/share/mime/globs"] {
+        for path in crate::utils::helpers::system_mime_globs() {
             if let Ok(content) = std::fs::read_to_string(path) {
                 for line in content.lines() {
                     if line.starts_with('#') || line.is_empty() {

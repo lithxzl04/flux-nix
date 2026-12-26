@@ -15,14 +15,7 @@ pub fn lookup_system_extension_mime(ext: &str) -> Option<String> {
     let table = EXT_MIME_CACHE.get_or_init(|| {
         let mut map = HashMap::with_capacity(4096);
 
-        let candidate_paths = [
-            "/usr/share/mime/globs2",
-            "/usr/local/share/mime/globs2",
-            "/usr/share/mime/globs",
-            "/usr/local/share/mime/globs",
-        ];
-
-        for path in &candidate_paths {
+        for path in crate::utils::helpers::system_mime_globs() {
             if let Ok(content) = std::fs::read_to_string(path) {
                 for line in content.lines() {
                     let line = line.trim();

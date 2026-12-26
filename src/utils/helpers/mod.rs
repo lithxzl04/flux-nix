@@ -51,6 +51,17 @@ pub fn to_popover_space(from: &gtk::Widget, x: f64, y: f64) -> (f64, f64) {
         .unwrap_or((x, y))
 }
 
+/// Freedesktop MIME glob files in the system data directories
+/// (`$XDG_DATA_DIRS`, or `/usr/local/share` and `/usr/share` when unset),
+/// `globs2` files first.
+pub fn system_mime_globs() -> Vec<std::path::PathBuf> {
+    let dirs = gtk::glib::system_data_dirs();
+    ["mime/globs2", "mime/globs"]
+        .iter()
+        .flat_map(|file| dirs.iter().map(move |dir| dir.join(file)))
+        .collect()
+}
+
 #[allow(unused_imports)]
 pub use background::{clear_custom_background_images, load_custom_background_images};
 #[allow(unused_imports)]
