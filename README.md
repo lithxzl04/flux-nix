@@ -1,3 +1,35 @@
+> **Unofficial Nix package.** This repository packages [killown/flux](https://github.com/killown/flux) as a Nix flake,
+> with a few path fixes for NixOS. Report packaging problems here and problems with Flux itself
+> [upstream](https://github.com/killown/flux/issues).
+
+## Install with Nix
+
+Try it without installing:
+
+```bash
+nix run github:lithxzl04/flux-nix
+```
+
+To install it, add the flake input:
+
+```nix
+inputs.flux-nix.url = "github:lithxzl04/flux-nix";
+inputs.flux-nix.inputs.nixpkgs.follows = "nixpkgs";
+```
+
+Then add the package to `environment.systemPackages` or `home.packages`:
+
+```nix
+inputs.flux-nix.packages.${pkgs.stdenv.hostPlatform.system}.default
+```
+
+There is no binary cache, so Nix compiles Flux on your machine. Network browsing needs `services.gvfs.enable = true;`,
+and audio preview needs `mpv`.
+
+The rest of this file is the upstream README.
+
+---
+
 # Flux
 
 ![Rust](https://img.shields.io/badge/Rust-stable-black?logo=rust)

@@ -53,6 +53,8 @@ rustPlatform.buildRustPackage {
         ./flake.lock
         ./screenshots
         ./docs
+        ./README.md
+        ./CHANGELOG.md
         ./fuzz
         ./.github
       ]
